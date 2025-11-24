@@ -1,3 +1,6 @@
+/*
+* ESte utils sirve para obtener la ubicación del dispositivo.
+* */
 package com.example.ambu.utils
 
 import android.Manifest

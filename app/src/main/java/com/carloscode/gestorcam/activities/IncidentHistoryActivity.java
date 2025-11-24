@@ -1,3 +1,8 @@
+/**
+ * Esta actividad carga todas las imágenes relevantes del almacenamiento del dispositivo,
+ * junto con su fecha y descripción asociada (obtenida a través de DescriptionManager),
+ * y las presenta en una lista vertical utilizando un RecyclerView.
+ */
 package com.carloscode.gestorcam.activities;
 
 import android.content.ContentUris;
@@ -27,6 +32,14 @@ public class IncidentHistoryActivity extends AppCompatActivity {
     private IncidentHistoryAdapter adapter;
     private List<IncidentPhoto> photoList = new ArrayList<>();
 
+    /**
+     * @brief Método de ciclo de vida llamado cuando la actividad es creada por primera vez.
+     *
+     * Inicializa las vistas, configura la Toolbar, el RecyclerView y su adaptador,
+     * y llama a la función para cargar las fotos.
+     *
+     * @param savedInstanceState Objeto Bundle que contiene el estado previamente guardado de la actividad.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -35,18 +48,28 @@ public class IncidentHistoryActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.history_toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
+            // Habilita la flecha de "Atrás"
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
         rvHistory = findViewById(R.id.rv_full_history);
+        // Configura el RecyclerView para mostrar los elementos en una lista vertical
         rvHistory.setLayoutManager(new LinearLayoutManager(this));
         adapter = new IncidentHistoryAdapter(this, photoList);
         rvHistory.setAdapter(adapter);
 
+        // Inicia el proceso de carga de fotos
         loadPhotosFromGallery();
     }
 
+    /**
+     * @brief Carga las fotos de incidentes desde la galería del dispositivo.
+     *
+     * Consulta el MediaStore de Android para obtener el ID, la fecha y el nombre del archivo.
+     * Utiliza DescriptionManager para obtener la descripción asociada a cada foto.
+     * Actualiza la lista interna (photoList) y notifica al adaptador.
+     */
     private void loadPhotosFromGallery() {
         photoList.clear();
 
@@ -56,6 +79,7 @@ public class IncidentHistoryActivity extends AppCompatActivity {
                 MediaStore.Images.Media.DATE_ADDED,
                 MediaStore.Images.Media.DISPLAY_NAME
         };
+        // Ordena los resultados por fecha de adición, del más nuevo al más antiguo
         String sortOrder = MediaStore.Images.Media.DATE_ADDED + " DESC";
 
         try (Cursor cursor = getContentResolver().query(
@@ -72,17 +96,21 @@ public class IncidentHistoryActivity extends AppCompatActivity {
 
                 while (cursor.moveToNext()) {
                     long id = cursor.getLong(idCol);
+                    // Construye la URI completa para el archivo
                     Uri uri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id);
 
                     long dateAdded = cursor.getLong(dateCol);
+                    // Convierte la fecha de segundos a milisegundos y luego a String
                     String dateStr = sdf.format(new Date(dateAdded * 1000));
 
                     // Obtenemos el nombre del archivo para buscar la descripción guardada
                     String fileName = cursor.getString(nameCol);
                     String description = DescriptionManager.getDescription(this, fileName);
 
+                    // Añade el objeto a la lista
                     photoList.add(new IncidentPhoto(uri, dateStr, description));
                 }
+                // Notifica al adaptador que los datos han cambiado
                 adapter.notifyDataSetChanged();
             }
         } catch (Exception e) {
@@ -90,6 +118,13 @@ public class IncidentHistoryActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * @brief Maneja la acción de presionar el botón de navegación "Arriba" (la flecha "Atrás") en la Toolbar.
+     *
+     * Cierra la actividad, simulando el comportamiento del botón "Atrás" del dispositivo.
+     *
+     * @return true para indicar que el evento ha sido manejado.
+     */
     @Override
     public boolean onSupportNavigateUp() {
         onBackPressed();

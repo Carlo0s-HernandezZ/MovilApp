@@ -1,4 +1,9 @@
-package com.carloscode.gestorcam.activities; // (Tu paquete está bien)
+/*
+ * Esta actividad es el punto inicial de carga de la aplicación. Muestra una interfaz de bienvenida
+ * durante un tiempo predefinido (2 segundos) y luego redirige al usuario a la actividad de inicio
+ * de sesión (LoginActivity).
+ * */
+package com.carloscode.gestorcam.activities;
 
 // Importaciones necesarias
 import android.content.Intent;
@@ -12,15 +17,24 @@ import com.carloscode.gestorcam.R;
 
 public class MainActivity extends AppCompatActivity {
 
+    /**
+     * @brief Método de ciclo de vida llamado cuando la actividad es creada por primera vez.
+     *
+     * 1. Establece el layout de splash screen (`activity_splash.xml`).
+     * 2. Oculta la ActionBar (si existe) para una presentación limpia.
+     * 3. Configura un temporizador (Handler) para crear un retraso de 2000 ms (2 segundos).
+     * 4. Al cumplirse el tiempo, inicia la {@link LoginActivity} y llama a {@code finish()} para cerrar esta actividad.
+     *
+     * @param savedInstanceState Objeto Bundle que contiene el estado previamente guardado de la actividad.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // 1. Cambiamos el layout que se muestra:
-        //    Ahora carga el 'activity_splash.xml' en lugar de 'activity_main.xml'
+        // 1. Cargamos el layout 'activity_splash.xml'
         setContentView(R.layout.activity_splash);
 
-        // 2. Ocultamos la barra de acción (se ve mejor para un splash)
+        // 2. Ocultamos la barra de acción
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
         }
@@ -36,7 +50,6 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
 
                 // 5. Cerrar esta actividad (MainActivity)
-                //    para que el usuario no pueda "volver" al splash
                 finish();
             }
         }, 2000); // 2000 milisegundos = 2 segundos

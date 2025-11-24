@@ -1,3 +1,6 @@
+/*
+ * este utils sirve para guardar las descripciones de los archivos en el dispositivo
+ * */
 package com.carloscode.gestorcam.utils;
 
 import android.content.Context;

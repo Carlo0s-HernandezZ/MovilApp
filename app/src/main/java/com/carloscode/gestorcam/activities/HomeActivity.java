@@ -48,6 +48,11 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     private static final int REQUEST_PERMISSION_CODE = 101;
 
     @Override
+    /*
+     * Inicialización de la actividad. Configura la Toolbar y el Menú Lateral (ActionBarDrawerToggle).
+     * Inicializa el RecyclerView con su adaptador (HistoryAdapter) y gestor de diseño (GridLayoutManager).
+     * Finalmente, llama a checkReadPermissions() y configura un callback para manejar el botón de retroceso.
+     * */
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
@@ -104,6 +109,11 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         });
     }
 
+    /*
+     * Método de ciclo de vida llamado cuando la actividad vuelve a estar en primer plano.
+     *    Si la aplicación tiene los permisos de almacenamiento, llama a loadPhotosFromGallery()
+     * para recargar y actualizar el historial de fotos.
+     * */
     @Override
     protected void onResume() {
         super.onResume();
@@ -112,6 +122,11 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         }
     }
 
+    /*
+     * Verifica el estado de los permisos de lectura de imágenes. Selecciona el permiso correcto
+     * (READ_MEDIA_IMAGES para Android 13+ o READ_EXTERNAL_STORAGE para versiones anteriores) y comprueba si ha
+     * sido concedido por el sistema.
+     * */
     private boolean hasPermissions() {
         String permission;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -122,6 +137,10 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         return ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED;
     }
 
+    /*
+     * Llama a hasPermissions(). Si los permisos no están concedidos, los solicita al usuario.
+     * Si ya están concedidos, llama inmediatamente a loadPhotosFromGallery() para iniciar la carga de datos.
+     * */
     private void checkReadPermissions() {
         if (!hasPermissions()) {
             String permission;
@@ -136,7 +155,12 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         }
     }
 
-    // --- AQUÍ ESTABA EL ERROR, AHORA ESTÁ CORREGIDO ---
+    /*
+     * Carga y procesamiento del historial. Consulta el proveedor de contenido (MediaStore) para obtener la URI,
+     * fecha y nombre de archivo de las imágenes. Itera sobre los resultados, formatea la fecha y utiliza
+     * DescriptionManager para obtener la descripción asociada. Finalmente, actualiza el HistoryAdapter con la lista de objetos
+     * IncidentPhoto.
+     * */
     private void loadPhotosFromGallery() {
         photoList.clear();
 
@@ -188,6 +212,10 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     }
 
     @Override
+    /*
+     * Callback que maneja el resultado de la solicitud de permisos de lectura de almacenamiento.
+     * Si el permiso es concedido, llama a loadPhotosFromGallery(). Si lo deniega, muestra un mensaje (Toast).
+     * */
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQUEST_PERMISSION_CODE) {
@@ -200,6 +228,11 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     }
 
     @Override
+    /*
+     * Maneja las selecciones del menú lateral. Inicia la actividad correspondiente según el elemento del menú pulsado
+     * (ChecklistActivity, ReportIncidentActivity o IncidentHistoryActivity). Cierra el menú lateral (DrawerLayout)
+     * al finalizar la acción.
+     * */
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
 
