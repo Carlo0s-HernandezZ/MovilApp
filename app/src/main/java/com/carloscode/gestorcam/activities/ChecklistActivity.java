@@ -17,7 +17,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-import com.example.ambu.R;
+import com.carloscode.gestorcam.R;
 
 public class ChecklistActivity extends AppCompatActivity {
 
